@@ -1,0 +1,29 @@
+version: '3.8'
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: chatdoc_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - EMBED_MODEL=${EMBED_MODEL}
+      - FALLBACK_GEN_MODEL=${FALLBACK_GEN_MODEL}
+    volumes:
+      - ./backend/indices:/app/indices
+      - ./backend:/app
+    restart: unless-stopped
+
+  frontend:
+    image: node:18
+    container_name: chatdoc_frontend
+    working_dir: /usr/src/app
+    volumes:
+      - ./frontend:/usr/src/app
+      - /usr/src/app/node_modules
+    ports:
+      - "3000:3000"
+    command: sh -c "npm install && npm start"
+    restart: unless-stopped

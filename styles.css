@@ -1,0 +1,5 @@
+body { background: #f7f9fc; font-family: Arial, sans-serif; color: #111; padding-bottom: 40px; }
+textarea { width: 100%; box-sizing: border-box; padding: 8px; border-radius: 4px; }
+button { background: #2563eb; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+input[type="file"] { margin-top: 6px; }
